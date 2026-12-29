@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf3f7">
+<title>Мой трекер</title>
+<style>
+:root{--wine:#71384a;--blue:#e5f0f5;--gold:#c8ad75;--ink:#35434b;--muted:#78858b;--line:#e4e8ea}
+*{box-sizing:border-box;min-width:0}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;background:#f6f8f9;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top)) 16px 16px;background:linear-gradient(120deg,#e7f1f5,#f7f8f8);border-bottom:1px solid var(--line)}
+header strong{display:block;font:26px Georgia,serif;color:var(--wine)}header small{color:var(--muted)}
+main{width:100%;max-width:760px;min-width:0;margin:auto;padding:16px 14px 40px}
+h1{font-size:23px;color:var(--wine);margin:5px 0}h2{font-size:18px;margin:0 0 12px;color:#465760}.sub{color:var(--muted);font-size:14px;margin:3px 0 16px}
+.layout{display:grid;grid-template-columns:226px minmax(0,1fr);gap:18px;max-width:1120px;margin:0 auto;align-items:start;padding:18px 14px 40px}
+.menu{position:sticky;top:14px;display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;max-height:calc(100vh - 28px);overflow-y:auto}
+.menu a{display:flex;align-items:center;min-height:48px;padding:10px 12px;background:#fff;border:1px solid transparent;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:650;font-size:14px}
+.menu a:active,.menu a:focus{background:var(--blue);border-color:#d6e5ec}
+.menu a span{display:block;font-size:20px;margin-right:10px;flex:0 0 25px}
+main{width:100%;max-width:760px;min-width:0;margin:0;padding:0 0 30px}
+.page{display:none}.page:target{display:block}#home{display:block}body:has(.page:target:not(#home)) #home{display:none}
+.back{display:inline-flex;margin:0 0 15px;padding:11px 15px;border-radius:22px;background:var(--blue);color:#395563;text-decoration:none;font-weight:650;min-height:44px;align-items:center}
+.card{width:100%;max-width:100%;min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+.affirmation-card{background:linear-gradient(135deg,#f4f8fa 0%,#fff 72%);border-color:#e4e9e9}
+.affirmation-label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9b8050;margin-bottom:9px}
+.affirmation-text{font:italic 20px/1.45 Georgia,serif;color:var(--wine);margin:0 0 9px}
+
+input,textarea,select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #dfe5e8;border-radius:12px;padding:13px;margin:5px 0 10px;font:inherit;font-size:16px;background:#fbfcfc;min-height:46px;color:var(--ink);-webkit-appearance:none;appearance:none}input[type=date]{width:100%;max-width:100%;min-width:0;display:block;padding:12px 10px}
+textarea{min-height:85px}.btn{border:0;border-radius:12px;background:var(--wine);color:white;padding:13px 17px;font-weight:650;min-height:46px}
+.item{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-bottom:1px solid #eff1f2}.item:last-child{border:0}.item input{width:22px;min-height:22px;margin:2px 0}.item span{flex:1;overflow-wrap:anywhere}.item button{border:0;background:transparent;color:var(--muted);font-size:18px;padding:3px 7px}.done span{text-decoration:line-through;color:#9aa3a7}
+.stat{background:var(--blue);border-radius:13px;padding:12px;margin:5px 0}.muted{color:var(--muted);font-size:13px}.backgrid{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){
+.layout{display:flex;flex-direction:column;gap:0;padding:0 12px 30px}
+.menu{position:sticky;top:0;z-index:20;width:calc(100% + 24px);max-width:none;margin:0 -12px 12px;flex-direction:row;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;max-height:none;border-radius:0 0 15px 15px;padding:8px 10px;box-shadow:0 3px 12px #33495512;-webkit-overflow-scrolling:touch}
+.menu a{flex:0 0 auto;min-height:44px;padding:9px 13px;border:1px solid var(--line);background:#f8fafb;border-radius:22px;font-size:14px}
+.menu a span{font-size:18px;margin-right:7px;flex:0 0 auto}
+main{padding:0;width:100%}
+}
+@media(min-width:701px){header{padding-left:24px;padding-right:24px}}
+@media(max-width:390px){.layout{padding-left:10px;padding-right:10px}.menu{width:calc(100% + 20px);margin-left:-10px;margin-right:-10px}}
+
+</style>
+</head>
+<body>
+<header><strong>Мой трекер</strong><small id="date"></small></header>
+<div class="layout">
+<nav class="menu" aria-label="Разделы трекера">
+<a href="#home"><span>🏠</span>Главная</a>
+<a href="#business"><span>📋</span>Бизнес и задачи</a>
+<a href="#supplies"><span>📦</span>Заявки поставщикам</a>
+<a href="#shopping"><span>🛒</span>Покупки и заготовки</a>
+<a href="#house"><span>🏡</span>Дом и уборка</a>
+<a href="#health"><span>💧</span>Здоровье и привычки</a>
+<a href="#rest"><span>🌿</span>Отдых и личное</a>
+<a href="#finance"><span>💰</span>Финансы</a>
+<a href="#weekly"><span>🗓️</span>Итоги недели</a>
+<a href="#settings"><span>⚙️</span>Настройки</a>
+</nav>
+<main>
+<section class="page" id="home">
+<h1 id="hello">Добро пожаловать, Николаевна!</h1><p class="sub">Выберите нужный раздел. Каждая кнопка открывает отдельную страницу трекера.</p>
+<div class="card affirmation-card">
+  <div class="affirmation-label">✨ Аффирмация дня</div>
+  <div id="affirmationText" class="affirmation-text">Я имею право двигаться в своём темпе. Каждый мой небольшой шаг важен.</div>
+  <div class="muted">Прочитайте её и возьмите с собой в сегодняшний день.</div>
+</div>
+<div class="stat" id="summary">Загрузка ваших дел…</div>
+<div class="card">
+  <h2>Добавить новое дело</h2>
+  <p class="muted">Запишите задачу здесь — она появится в выбранном разделе.</p>
+  <input id="quickTaskText" type="text" placeholder="Например, позвонить поставщику">
+  <select id="quickTaskSection">
+    <option value="business">Бизнес и задачи</option>
+    <option value="supplies">Заявки поставщикам</option>
+    <option value="shopping">Покупки и заготовки</option>
+    <option value="house">Дом и уборка</option>
+    <option value="habits">Здоровье и привычки</option>
+    <option value="rest">Отдых и личное</option>
+  </select>
+  <label for="quickTaskDate" class="muted">На какую дату?</label>
+  <input id="quickTaskDate" type="date">
+  <button class="btn" type="button" onclick="addQuickTask()">Добавить дело</button>
+</div>
+<div class="card">
+  <h2>Мои ближайшие дела</h2>
+  <div id="homeTaskList"></div>
+</div>
+
+<div class="card"><h2>Быстрая заметка</h2><textarea id="note" placeholder="Запишите мысль, чтобы не забыть"></textarea></div>
+</section>
+<section class="page" id="business"><a class="back" href="#home">← Все разделы</a><h1>Бизнес и задачи</h1><p class="sub">Рабочие дела бизнеса.</p><div class="card"><input id="businessInput" placeholder="Новая рабочая задача"><input id="businessDate" type="date"><button class="btn" onclick="add('business','businessInput','businessDate')">Добавить задачу</button></div><div class="card" id="businessList"></div></section>
+<section class="page" id="supplies"><a class="back" href="#home">← Все разделы</a><h1>Заявки поставщикам</h1><p class="sub">Еженедельные закупочные заявки.</p><div class="card"><input id="supplier" placeholder="Поставщик"><textarea id="supplierItems" placeholder="Что заказать и в каком количестве"></textarea><input id="supplierDate" type="date"><button class="btn" onclick="addSupply()">Добавить заявку</button></div><div class="card" id="suppliesList"></div></section>
+<section class="page" id="shopping"><a class="back" href="#home">← Все разделы</a><h1>Покупки и заготовки</h1><div class="card"><input id="shoppingInput" placeholder="Что купить или приготовить"><select id="shoppingType"><option>Покупка</option><option>Заготовка</option></select><button class="btn" onclick="add('shopping','shoppingInput')">Добавить</button></div><div class="card" id="shoppingList"></div></section>
+<section class="page" id="house"><a class="back" href="#home">← Все разделы</a><h1>Дом и уборка</h1><div class="card"><input id="houseInput" placeholder="Домашнее дело"><select id="houseType"><option>Домашнее дело</option><option>Уборка</option></select><button class="btn" onclick="add('house','houseInput')">Добавить</button></div><div class="card" id="houseList"></div></section>
+<section class="page" id="health"><a class="back" href="#home">← Все разделы</a><h1>Здоровье и привычки</h1><div class="card" id="healthChecks"></div><div class="card"><input id="habitInput" placeholder="Добавить привычку"><button class="btn" onclick="add('habits','habitInput')">Добавить привычку</button><div id="habitsList"></div></div><div class="card"><select id="mood"><option>Настроение — выбрать</option><option>😊 Отличное</option><option>🙂 Хорошее</option><option>😐 Нейтральное</option><option>😔 Усталость</option></select><textarea id="wellbeing" placeholder="Самочувствие и заметки"></textarea></div></section>
+<section class="page" id="rest"><a class="back" href="#home">← Все разделы</a><h1>Отдых и личное</h1><div class="card" id="restChecks"></div><div class="card"><input id="restInput" placeholder="Что приятного сделать для себя?"><button class="btn" onclick="add('rest','restInput')">Добавить</button><div id="restList"></div></div></section>
+<section class="page" id="finance"><a class="back" href="#home">← Все разделы</a><h1>Финансы</h1><div class="card"><select id="moneyType"><option>Доход</option><option>Расход</option></select><input id="moneyAmount" type="number" placeholder="Сумма в рублях"><input id="moneyNote" placeholder="Комментарий"><button class="btn" onclick="addMoney()">Добавить запись</button></div><div class="card" id="financeSummary"></div><div class="card" id="financeList"></div></section>
+<section class="page" id="weekly"><a class="back" href="#home">← Все разделы</a><h1>Итоги недели</h1><div class="card" id="weekStats"></div><div class="card"><h2>Личные цели и планы</h2><textarea id="goals" placeholder="Что важно на следующей неделе?"></textarea><h2>Итоги недели</h2><textarea id="weekNotes" placeholder="Что получилось? Что изменить?"></textarea></div></section>
+<section class="page" id="settings"><a class="back" href="#home">← Все разделы</a><h1>Настройки</h1><div class="card"><label>Имя</label><input id="name" placeholder="Николаевна"><button class="btn" onclick="saveName()">Сохранить имя</button></div><div class="card"><h2>Резервная копия</h2><button class="btn" onclick="backup()">Скачать копию данных</button><p class="muted">Для переноса на другое устройство скачайте копию и загрузите её там.</p><input type="file" id="restore" accept="application/json"></div></section>
+</main>
+</div>
+<script>
+const KEY='moi-treker';let d={name:'Николаевна',items:{business:[],supplies:[],shopping:[],house:[],habits:[],rest:[],finance:[]},checks:{},note:'',mood:'',wellbeing:'',goals:'',weekNotes:''};
+try{let old=JSON.parse(localStorage.getItem(KEY)||'null');if(old)d={...d,...old,items:{...d.items,...old.items},checks:old.checks||{}}}catch(e){}
+const $=id=>document.getElementById(id);const today=new Date().toISOString().slice(0,10);
+const affirmations=[
+"Я имею право двигаться в своём темпе. Каждый мой небольшой шаг важен.",
+"Я достойна отдыха, заботы и доброго отношения к себе.",
+"Мне не обязательно успевать всё. Я выбираю главное и делаю его спокойно.",
+"Мой опыт и труд имеют ценность. Я умею создавать хорошее своими руками.",
+"Я могу просить о помощи и делегировать. Мне не нужно нести всё одной.",
+"Сегодня я замечу не только незавершённые дела, но и то, что уже получилось.",
+"Я заслуживаю времени для себя так же, как заслуживаю времени для работы.",
+"Даже маленький шаг вперёд — это движение к моим целям.",
+"Я могу менять планы, если мне нужен отдых или новый подход.",
+"Я с уважением отношусь к своим силам и берегу свою энергию.",
+"Я умею справляться с трудностями шаг за шагом.",
+"В моей жизни есть место и для дела, и для радости, и для отдыха.",
+"Я не обязана быть идеальной, чтобы гордиться собой.",
+"Сегодня я выбираю спокойствие, ясность и заботу о себе."
+];
+const dayNumber=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/86400000);
+
+$('date').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('quickTaskDate').value=today;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){alert('Не удалось сохранить данные в браузере. Сделайте резервную копию.')}render()}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function add(type,inputId,dateId){let v=$(inputId).value.trim();if(!v)return;d.items[type].unshift({id:Date.now()+Math.random(),text:v,date:dateId?$(dateId).value:'',done:false,extra:type==='shopping'?$('shoppingType').value:type==='house'?$('houseType').value:''});$(inputId).value='';persist()}
+function addSupply(){let name=$('supplier').value.trim(),items=$('supplierItems').value.trim();if(!name&&!items)return;d.items.supplies.unshift({id:Date.now(),text:name||'Заявка',detail:items,date:$('supplierDate').value,done:false});$('supplier').value='';$('supplierItems').value='';persist()}
+function addMoney(){let amount=Number($('moneyAmount').value);if(!amount)return;d.items.finance.unshift({id:Date.now(),text:$('moneyNote').value||$('moneyType').value,kind:$('moneyType').value,amount,done:true});$('moneyAmount').value='';$('moneyNote').value='';persist()}
+function renderList(type,id){let a=d.items[type]||[];$(id).innerHTML=a.length?a.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggle('${type}',${x.id},this.checked)"><span>${safe(x.text)} ${x.detail?'<small>'+safe(x.detail)+'</small>':''} ${x.date?'<small>'+safe(x.date)+'</small>':''} ${x.amount!==undefined?'<small>'+safe(x.kind)+' '+x.amount+' ₽</small>':''}</span><button onclick="editItem('${type}',${x.id})">✎</button><button onclick="deleteItem('${type}',${x.id})">×</button></div>`).join(''):'<p class="muted">Пока записей нет.</p>'}
+function toggle(t,id,v){let x=d.items[t].find(x=>x.id===id);if(x)x.done=v;persist()}
+function deleteItem(t,id){if(confirm('Удалить эту запись?')){d.items[t]=d.items[t].filter(x=>x.id!==id);persist()}}
+function editItem(t,id){let x=d.items[t].find(x=>x.id===id);if(!x)return;let v=prompt('Изменить запись',x.text);if(v!==null&&v.trim()){x.text=v.trim();persist()}}
+function checkHTML(key,label){return `<div class="item"><input type="checkbox" ${d.checks[key]?'checked':''} onchange="d.checks['${key}']=this.checked;persist()"><span>${label}</span></div>`}
+function addQuickTask(){
+  const text=$('quickTaskText').value.trim();
+  if(!text){alert('Сначала напишите, какое дело нужно выполнить.');$('quickTaskText').focus();return}
+  const section=$('quickTaskSection').value;
+  d.items[section].unshift({id:Date.now()+Math.random(),text,date:$('quickTaskDate').value||today,done:false});
+  $('quickTaskText').value='';
+  persist();
+}
+function render(){ $('hello').textContent='Добро пожаловать, Николаевна!';$('affirmationText').textContent=affirmations[((dayNumber%affirmations.length)+affirmations.length)%affirmations.length];$('name').value=d.name||'';$('note').value=d.note||'';$('mood').value=d.mood||'';$('wellbeing').value=d.wellbeing||'';$('goals').value=d.goals||'';$('weekNotes').value=d.weekNotes||'';
+['business','supplies','shopping','house','habits','rest','finance'].forEach(t=>renderList(t,t==='habits'?'habitsList':t==='supplies'?'suppliesList':t+'List'));
+$('healthChecks').innerHTML=['Выпила воду','Регулярно поела','Проверила самочувствие','Уход за собой'].map((v,i)=>checkHTML('h'+i,v)).join('');
+$('restChecks').innerHTML=['Сделала перерыв','Выделила время на отдых','Время для себя'].map((v,i)=>checkHTML('r'+i,v)).join('');
+let all=Object.values(d.items).flat(),done=all.filter(x=>x.done).length;$('summary').textContent=`Всего записей: ${all.length}. Выполнено: ${done}. Осталось: ${all.length-done}.`;
+const upcoming=all.filter(x=>!x.done).sort((a,b)=>(a.date||'9999-12-31').localeCompare(b.date||'9999-12-31')).slice(0,8);
+$('homeTaskList').innerHTML=upcoming.length?upcoming.map(x=>`<div class="item"><span>${safe(x.text)} ${x.date?'<small>'+safe(x.date)+'</small>':''}</span></div>`).join(''):'<p class="muted">Пока дел нет. Добавьте первое дело выше — оно появится здесь.</p>';
+
+$('weekStats').textContent=`Выполнено дел: ${done}. Осталось дел: ${all.length-done}.`;
+let inc=0,exp=0;d.items.finance.forEach(x=>{if(x.kind==='Доход')inc+=x.amount;else exp+=x.amount});$('financeSummary').textContent=`Доходы: ${inc.toLocaleString('ru-RU')} ₽ · Расходы: ${exp.toLocaleString('ru-RU')} ₽`;
+}
+function saveName(){d.name=$('name').value.trim()||'Николаевна';persist();alert('Имя сохранено')}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='moi-treker-backup.json';a.click();URL.revokeObjectURL(u)}
+$('restore').addEventListener('change',async e=>{try{let p=JSON.parse(await e.target.files[0].text());if(!p.items)throw 0;if(confirm('Заменить текущие данные копией?')){d={...d,...p};persist()}}catch(_){alert('Не удалось загрузить копию')}});
+$('note').addEventListener('input',e=>{d.note=e.target.value;localStorage.setItem(KEY,JSON.stringify(d))});
+$('mood').addEventListener('change',e=>{d.mood=e.target.value;persist()});
+$('wellbeing').addEventListener('input',e=>{d.wellbeing=e.target.value;localStorage.setItem(KEY,JSON.stringify(d))});
+$('goals').addEventListener('input',e=>{d.goals=e.target.value;localStorage.setItem(KEY,JSON.stringify(d))});
+$('weekNotes').addEventListener('input',e=>{d.weekNotes=e.target.value;localStorage.setItem(KEY,JSON.stringify(d))});
+window.add=add;window.addSupply=addSupply;window.addMoney=addMoney;window.toggle=toggle;window.editItem=editItem;window.deleteItem=deleteItem;window.saveName=saveName;window.backup=backup;
+render();
+</script>
+</body></html>
